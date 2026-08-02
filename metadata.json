@@ -1,0 +1,6 @@
+{
+  "name": "LexiChain AI - Web3 Legal & RWA Compliance Engine",
+  "description": "AI-powered blockchain legal tech suite for smart contract legal audits, RWA tokenization compliance, Howey Test analysis, and legal contract generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
