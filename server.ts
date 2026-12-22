@@ -1,10 +1,11 @@
+import "dotenv/config";
 import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: "10mb" }));
 
@@ -16,7 +17,7 @@ function getGeminiClient() {
     apiKey,
     httpOptions: {
       headers: {
-        "User-Agent": "aistudio-build",
+        "User-Agent": "lexichain-ai",
       },
     },
   });
@@ -45,6 +46,7 @@ app.post("/api/audit-contract", async (req, res) => {
     if (!ai) {
       // Fallback realistic response if API key is pending
       return res.json({
+        demo: true,
         riskScore: 68,
         legalRiskCategory: "High",
         executiveSummary: "Analysis identified critical centralization vectors in admin key privilege management, uncapped token minting, and potential SEC Howey Test classification risks due to expectation of profits derived from managerial efforts. Immediate remediation recommended prior to mainnet launch.",
@@ -149,6 +151,7 @@ app.post("/api/analyze-rwa", async (req, res) => {
 
     if (!ai) {
       return res.json({
+        demo: true,
         recommendedStructure: "Delaware SPV LLC + Cayman Exempted Co (Offshore Token Issuer)",
         regulatoryFilings: [
           "US SEC Form D (Rule 506c Accredited Offering)",
@@ -215,6 +218,7 @@ app.post("/api/generate-agreement", async (req, res) => {
 
     if (!ai) {
       return res.json({
+        demo: true,
         title: `${documentType || 'SAFT Agreement'} - ${tokenName || 'Project'} (${tokenSymbol || 'TKN'})`,
         markdownContent: `# SIMPLE AGREEMENT FOR FUTURE TOKENS (SAFT)
 
